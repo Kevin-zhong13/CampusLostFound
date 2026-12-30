@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/DetailPage",
+    "pages/MapPickerPage",
+    "pages/MatchPage",
+    "pages/ClaimPage",
+    "pages/NotificationsPage"
+  ]
+}

@@ -1,0 +1,17 @@
+# DevEco / HarmonyOS
+**/.hvigor/
+**/.idea/
+**/build/
+**/oh_modules/
+**/.cxx/
+**/.preview/
+**/local.properties
+**/*.hap
+**/*.app
+**/*.p12
+**/*.cer
+**/*.p7b
+**/*.key
+**/*.pem
+*.log
+.DS_Store

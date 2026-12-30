@@ -19,12 +19,18 @@ export class ImageUtil {
       const sourceUri: string = result.photoUris[0];
       const fileName: string = `item_${Date.now()}.jpg`;
       const destPath: string = `${context.filesDir}/${fileName}`;
-      const srcFile: fileIo.File = fileIo.openSync(sourceUri, fileIo.OpenMode.READ_ONLY);
-      const destFile: fileIo.File = fileIo.openSync(destPath,
-        fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
-      fileIo.copyFileSync(srcFile.fd, destFile.fd);
-      fileIo.closeSync(srcFile);
-      fileIo.closeSync(destFile);
+      const srcFile: fileIo.File = await fileIo.open(sourceUri, fileIo.OpenMode.READ_ONLY);
+      try {
+        const destFile: fileIo.File = await fileIo.open(destPath,
+          fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
+        try {
+          await fileIo.copyFile(srcFile.fd, destFile.fd);
+        } finally {
+          await fileIo.close(destFile);
+        }
+      } finally {
+        await fileIo.close(srcFile);
+      }
       return destPath;
     } catch (e) {
       const err: BusinessError = e as BusinessError;
